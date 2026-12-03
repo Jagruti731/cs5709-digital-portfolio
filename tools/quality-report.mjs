@@ -258,3 +258,19 @@ console.log(
     `coverage ${report.coverage?.lines}% · lint ${report.lint.errors}/${report.lint.warnings} · complexity avg ${report.complexity.average} max ${report.complexity.max} · ` +
     `divergences ${report.architecture.divergences.length}`,
 );
+
+// ---------------------------------------------------------------- quality gates (CR-59)
+// Measurable non-functional requirements from public/data/requirements.json. The pipeline fails
+// when one is broken, so a requirement cannot silently stop being true.
+const gates = [
+  ['N07 architecture divergences = 0', report.architecture.divergences.length === 0],
+  ['N08 every source file has an @file header', report.source.headerShare === 100],
+  ['N08 cyclomatic complexity <= 12', report.complexity.max <= 12],
+  ['N01 main bundle <= 80 kB gzip', !report.bundle || report.bundle.mainGzipKb <= 80],
+];
+const broken = gates.filter(([, ok]) => !ok).map(([name]) => name);
+console.log(`quality gates: ${gates.length - broken.length}/${gates.length} passed`);
+if (broken.length) {
+  console.error(`quality gate failed: ${broken.join('; ')}`);
+  process.exitCode = 1;
+}

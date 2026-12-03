@@ -62,7 +62,9 @@ VITE_API_URL=http://localhost:5000 npm run dev
 
 ```text
 ├── .github/workflows/        CI/CD pipeline
+├── docs/adr/                 architecture decision records (why the design is as it is)
 ├── docs/diagrams/            Mermaid sources of every diagram (rendered to public/diagrams)
+├── docs/test-plan.md         test plan, test cases and completion report
 ├── public/
 │   ├── data/                 JSON content files (dynamic data, loaded at run time)
 │   ├── diagrams/             rendered diagrams (SVG)
@@ -130,12 +132,20 @@ components; features use the store; only `services/` talks to the network.
 | `config/`, `types/` | Constants and contracts | nothing |
 
 These rules are not only written down: the pipeline checks them on every push (section 12.4,
-architecture conformance), so a forbidden import shows up on the Dashboard.
+architecture conformance), and from CR-59 a forbidden import fails the pipeline.
 
 The rule "dependencies point downwards" keeps a change local: for example, moving the feed to a hosted
 API changes `services/postsApi.ts` and `features/feed/usePostFeed.ts` only.
 
-### 4.2 Loading content (control flow)
+### 4.2 Architecture decision records
+
+The main design decisions are recorded in [docs/adr](docs/adr/README.md) in the short format of
+Nygard (2011): React with strict TypeScript, static hosting with hash routes, JSON content in a Redux
+slice, Firebase for shared data, the conformance check in the pipeline, and the Content Security
+Policy as a meta tag. They were recovered from commits and comments in CR-59 so the reasons behind the
+architecture are not lost as it evolves (Jansen & Bosch, 2005).
+
+### 4.3 Loading content (control flow)
 
 ![Content loading flow](public/diagrams/flow-content.svg)
 
@@ -156,6 +166,13 @@ on the Readme page under **Requirements**.
 | P3 Rahul, fellow MSc student | Reads a post, asks the assistant, comments, re-reads offline on the bus |
 
 A unit test fails if a story points to a persona or feature that does not exist.
+
+**Verification and non-functional requirements (CR-59).** Every feature now names the checks that
+verify it (*Verified by*), so each requirement can be traced forward to a test as well as back to a
+story (Gotel & Finkelstein, 1994). Thirteen non-functional requirements (N01–N13) cover all nine
+quality characteristics of ISO/IEC 25010:2023, each with a measurable target and its check. Two unit
+tests keep this true: a done feature with no check, or an NFR without an ISO characteristic, fails the
+build. Four of the targets are also quality gates in the pipeline (see [ADR 0005](docs/adr/0005-reflexion-check-in-ci.md)).
 
 ## 6. Dynamic data with JSON files
 
@@ -198,7 +215,9 @@ must survive a reload (theme, chat history, local posts) is saved with `useStore
 | Security rules | Firestore emulator + `@firebase/rules-unit-testing` (`tools/rules-test.mjs`) | 41 checks of what a visitor may and may not read or write: posting in someone else's name, fake times, unknown fields, liking for someone else, editing comments, deleting other people's posts, rate limits, admin moderation |
 | Browser | Playwright (`tools/browser-test.mjs`) | 17 walkthrough checks: every route, skip link, gallery, video, feed, chat, Readme tabs, smart search, Dashboard, dark mode, mobile width, the offline app, WCAG 2.2 AA (axe-core), Content Security Policy, no console errors |
 
-All five levels run in the pipeline; the Dashboard shows the latest results (section 12.4).
+All five levels run in the pipeline; the Dashboard shows the latest results (section 12.4). The test
+plan, test cases, entry and exit criteria and the completion report are in
+[docs/test-plan.md](docs/test-plan.md), written in the structure of ISO/IEC/IEEE 29119-3.
 
 ### 8.1 Inspection of the Phase 2 code
 
@@ -656,6 +675,14 @@ Fagan, M. E. (1976). Design and code inspections to reduce errors in program dev
 
 Google. (2026). *Get started with Cloud Firestore Security Rules*. Firebase documentation. https://firebase.google.com/docs/firestore/security/get-started
 
+Gotel, O. C. Z., & Finkelstein, A. C. W. (1994). An analysis of the requirements traceability problem. In *Proceedings of the IEEE International Conference on Requirements Engineering* (pp. 94–101). IEEE. https://doi.org/10.1109/ICRE.1994.292398
+
+International Organization for Standardization. (2023). *Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model* (ISO/IEC Standard No. 25010:2023).
+
+ISO/IEC/IEEE. (2021). *Software and systems engineering — Software testing — Part 3: Test documentation* (ISO/IEC/IEEE Standard No. 29119-3:2021).
+
+Jansen, A., & Bosch, J. (2005). Software architecture as a set of architectural design decisions. In *Proceedings of the 5th Working IEEE/IFIP Conference on Software Architecture* (pp. 109–120). IEEE. https://doi.org/10.1109/WICSA.2005.61
+
 Levenshtein, V. I. (1966). Binary codes capable of correcting deletions, insertions, and reversals. *Soviet Physics Doklady, 10*(8), 707–710.
 
 Lientz, B. P., & Swanson, E. B. (1980). *Software maintenance management*. Addison-Wesley.
@@ -663,6 +690,8 @@ Lientz, B. P., & Swanson, E. B. (1980). *Software maintenance management*. Addis
 Marcus, A., Sergeyev, A., Rajlich, V., & Maletic, J. I. (2004). An information retrieval approach to concept location in source code. In *Proceedings of the 11th Working Conference on Reverse Engineering* (pp. 214–223). IEEE. https://doi.org/10.1109/WCRE.2004.10
 
 Murphy, G. C., Notkin, D., & Sullivan, K. (1995). Software reflexion models: Bridging the gap between source and high-level models. In *Proceedings of the 3rd ACM SIGSOFT Symposium on the Foundations of Software Engineering* (pp. 18–28). ACM. https://doi.org/10.1145/222124.222136
+
+Nygard, M. (2011, November 15). *Documenting architecture decisions*. Cognitect. https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
 
 Rajlich, V., & Wilde, N. (2002). The role of concepts in program comprehension. In *Proceedings of the 10th International Workshop on Program Comprehension* (pp. 271–278). IEEE. https://doi.org/10.1109/WPC.2002.1021348
 

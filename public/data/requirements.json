@@ -99,238 +99,378 @@
       "name": "Home page: introduction, key numbers, featured projects, career path",
       "group": "Pages",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: Home systems player", "Component: showcase components"]
     },
     {
       "id": "F02",
       "name": "About: story, quick facts, roles, experience timeline",
       "group": "Pages",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: all routes render one h1", "Unit: content file shapes"]
     },
     {
       "id": "F03",
       "name": "Education: qualifications timeline and certifications (a section of About since CR-33)",
       "group": "Pages",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: /education redirects to About", "Unit: content file shapes"]
     },
     {
       "id": "F04",
       "name": "Professional Knowledge: seven case studies with my role, results and tools",
       "group": "Pages",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Unit: case-study filter", "E2E: \"See the work\" opens case studies"]
     },
     {
       "id": "F05",
       "name": "Gallery, Pictures tab: category filter and full-size viewer",
       "group": "Media",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: Gallery filter and Lightbox", "Unit: every picture file exists"]
     },
     {
       "id": "F06",
       "name": "Gallery, Videos tab: player, playlist and a text alternative for each silent video",
       "group": "Media",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: video playlist", "Unit: every video has file, poster, text"]
     },
     {
       "id": "F07",
       "name": "Blog: articles with tag filter",
       "group": "Community",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: all routes render one h1", "Unit: content file shapes"]
     },
     {
       "id": "F08",
       "name": "Community feed: posts, images, likes, comments",
       "group": "Community",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: feed publish, like, comment", "Component: PostCard", "Unit: posts reducer", "API: 21 checks"]
     },
     {
       "id": "F09",
       "name": "Instant messaging: auto-reply assistant and live lounge",
       "group": "Community",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: assistant and lounge", "Unit: chat answers and limits"]
     },
     {
       "id": "F10",
       "name": "Search across pages and case studies",
       "group": "Navigation",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Unit: search engine", "E2E: smart search"]
     },
     {
       "id": "F11",
       "name": "URL routing with NotFound and deep links",
       "group": "Navigation",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: routes and NotFound", "Unit: page list"]
     },
     {
       "id": "F12",
       "name": "Navigation bar on every page, mobile menu",
       "group": "Navigation",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: navbar and mobile menu"]
     },
     {
       "id": "F13",
       "name": "One hand-written responsive stylesheet with dark mode",
       "group": "Presentation",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: dark mode survives reload", "E2E: no sideways scroll at 390 px"]
     },
     {
       "id": "F14",
       "name": "Typed data and reusable components",
       "group": "Architecture",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["CI: type check", "Unit: content file shapes"]
     },
     {
       "id": "F15",
       "name": "Strict TypeScript check in every build",
       "group": "Quality",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["CI: type check (tsc --noEmit)"]
     },
     {
       "id": "F16",
       "name": "API server: hashed passwords, protected delete",
       "group": "Platform",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["API: hashed passwords, ownership, sessions"]
     },
     {
       "id": "F17",
       "name": "Readme page describing the structure",
       "group": "Docs",
       "phase": 1,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: Readme tabs", "Component: Requirements and Change log tabs", "Unit: Markdown renderer"]
     },
     {
       "id": "F18",
       "name": "Shared feed: every visitor sees the same posts (Firebase)",
       "group": "Platform",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Component: shared feed (fake cloud)", "Rules: 41 checks"]
     },
     {
       "id": "F19",
       "name": "Database instead of browser storage (Cloud Firestore, security rules)",
       "group": "Platform",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Rules: 41 checks in the Firestore emulator"]
     },
     {
       "id": "F20",
       "name": "Real-time feed and lounge across devices (Firestore listeners)",
       "group": "Community",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Component: shared feed and lounge (fake listeners)", "Manual: live walkthrough P3"]
     },
     {
       "id": "F21",
       "name": "Admin role to moderate posts, comments and lounge messages; rate limiting of writes and sign-ins",
       "group": "Platform",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Rules: rate limits and moderation", "API: 429, admin, expiry", "Component: Remove buttons"]
     },
     {
       "id": "F22",
       "name": "Live GitHub data: repositories and pipeline runs from the GitHub API",
       "group": "Innovation",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Unit: GitHub service", "E2E: Dashboard"]
     },
     {
       "id": "F23",
       "name": "Content in JSON files loaded at run time (dynamic data)",
       "group": "Architecture",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Unit: every content file against its shape"]
     },
     {
       "id": "F24",
       "name": "Unit, component, API and browser tests in CI",
       "group": "Quality",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["CI: all five jobs on every push"]
     },
     {
       "id": "F25",
       "name": "Accessibility audit (WCAG 2.2 AA): automated axe checks in CI; manual screen-reader test still to do",
       "group": "Quality",
       "phase": 2,
-      "status": "partial"
+      "status": "partial",
+      "verifiedBy": ["E2E: axe-core WCAG 2.2 AA, 9 pages", "Manual: screen-reader structure review"]
     },
     {
       "id": "F26",
       "name": "Lazy loading: pages, images and animation library on demand",
       "group": "Performance",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["CI: bundle report (24 chunks)", "E2E: all routes render"]
     },
     {
       "id": "F27",
       "name": "CI/CD pipeline with GitHub Actions and deployment to GitHub Pages",
       "group": "DevOps",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["CI: deploy job after all checks pass"]
     },
     {
       "id": "F28",
       "name": "GSAP animations and interactive elements",
       "group": "Presentation",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Unit: motion helpers"]
     },
     {
       "id": "F29",
       "name": "Smart search: ranked, typo-tolerant, filters by type, highlights matches; concept location in the source code",
       "group": "Innovation",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Unit: search engine", "E2E: smart search and code search"]
     },
     {
       "id": "F30",
       "name": "Installable offline app (Progressive Web App)",
       "group": "Innovation",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["E2E: manifest, offline page, offline notice"]
     },
     {
       "id": "F31",
       "name": "Code quality dashboard generated by the pipeline, with an architecture conformance check (reflexion model)",
       "group": "Innovation",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Component: quality dashboard", "CI: quality report"]
     },
     {
       "id": "F32",
       "name": "Modular feature folders with hooks; JSDoc on every file",
       "group": "Architecture",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["CI: lint, header share, reflexion check"]
     },
     {
       "id": "F33",
       "name": "Personas, scenarios and user stories traced to features",
       "group": "Docs",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Unit: every story traces to a persona and features"]
     },
     {
       "id": "F34",
       "name": "Content Security Policy for the built site (meta tag, as GitHub Pages cannot send headers)",
       "group": "Quality",
       "phase": 2,
-      "status": "done"
+      "status": "done",
+      "verifiedBy": ["Unit: security policy", "E2E: policy set, nothing blocked"]
+    }
+  ],
+  "nfrs": [
+    {
+      "id": "N01",
+      "characteristic": "Performance efficiency",
+      "requirement": "Home page loads fast on a mobile connection",
+      "target": "Lighthouse performance ≥ 80 (mobile, median of 3); main JavaScript ≤ 80 kB gzip",
+      "verifiedBy": "Lighthouse script; bundle size in the quality report",
+      "status": "met"
+    },
+    {
+      "id": "N02",
+      "characteristic": "Interaction capability",
+      "requirement": "Accessible to keyboard and screen-reader users",
+      "target": "0 serious or critical WCAG 2.2 AA issues on 9 pages, light and dark",
+      "verifiedBy": "E2E: axe-core check",
+      "status": "met"
+    },
+    {
+      "id": "N03",
+      "characteristic": "Interaction capability",
+      "requirement": "Usable on a phone",
+      "target": "No sideways scrolling at 390 px; mobile menu works",
+      "verifiedBy": "E2E: 390 px check",
+      "status": "met"
+    },
+    {
+      "id": "N04",
+      "characteristic": "Reliability",
+      "requirement": "Pages keep working without a connection",
+      "target": "Every page opens offline after the first visit; failed loads offer Try again",
+      "verifiedBy": "E2E: offline check; Component: LoadState",
+      "status": "met"
+    },
+    {
+      "id": "N05",
+      "characteristic": "Security",
+      "requirement": "Visitors can only write as themselves, at a limited rate",
+      "target": "All 41 rules checks and 21 API checks pass",
+      "verifiedBy": "Rules and API tests",
+      "status": "met"
+    },
+    {
+      "id": "N06",
+      "characteristic": "Security",
+      "requirement": "Only the site's own scripts can run",
+      "target": "Content Security Policy: script-src 'self', no eval, no plugins",
+      "verifiedBy": "Unit: policy; E2E: policy set, nothing blocked",
+      "status": "met"
+    },
+    {
+      "id": "N07",
+      "characteristic": "Maintainability",
+      "requirement": "Parts depend on each other only as designed",
+      "target": "0 divergences between intended rules and real imports",
+      "verifiedBy": "CI: reflexion model in the quality report",
+      "status": "met"
+    },
+    {
+      "id": "N08",
+      "characteristic": "Maintainability",
+      "requirement": "Code explains itself and stays simple",
+      "target": "@file header in 100% of files; cyclomatic complexity ≤ 12; 0 lint warnings",
+      "verifiedBy": "CI: lint and quality report",
+      "status": "met"
+    },
+    {
+      "id": "N09",
+      "characteristic": "Maintainability",
+      "requirement": "Logic is covered by automated tests",
+      "target": "Line coverage of the logic layer ≥ 60%",
+      "verifiedBy": "CI: Vitest coverage threshold",
+      "status": "met"
+    },
+    {
+      "id": "N10",
+      "characteristic": "Flexibility",
+      "requirement": "Runs on any static host and in any folder",
+      "target": "Relative asset paths and hash routes; same build works on GitHub Pages",
+      "verifiedBy": "CI: deploy and browser walkthrough of the built site",
+      "status": "met"
+    },
+    {
+      "id": "N11",
+      "characteristic": "Compatibility",
+      "requirement": "Works with or without the cloud database",
+      "target": "Without Firebase settings the feed and lounge fall back to the browser",
+      "verifiedBy": "E2E (local mode); Component: shared feed",
+      "status": "met"
+    },
+    {
+      "id": "N12",
+      "characteristic": "Functional suitability",
+      "requirement": "Content is complete and correct",
+      "target": "Every JSON file passes its shape rule; every story links to features",
+      "verifiedBy": "Unit: content file shapes",
+      "status": "met"
+    },
+    {
+      "id": "N13",
+      "characteristic": "Safety",
+      "requirement": "A damaged data file never destroys data",
+      "target": "A corrupt file stops the request (500) and stays unchanged",
+      "verifiedBy": "API: corrupt-file checks",
+      "status": "met"
     }
   ]
 }

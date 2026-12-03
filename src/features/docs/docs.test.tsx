@@ -33,6 +33,9 @@ describe('Requirements tab', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Phase 1/ }));
     const phase1 = data.features.filter((f: { phase: number }) => f.phase === 1).length;
     expect(within(featureTable()).getAllByRole('row')).toHaveLength(phase1 + 1);
+    const nfrTable = screen.getAllByRole('table')[2];
+    expect(within(nfrTable).getAllByRole('row')).toHaveLength(data.nfrs.length + 1);
+    expect(within(nfrTable).getAllByText('Security')).toHaveLength(2);
   });
 });
 

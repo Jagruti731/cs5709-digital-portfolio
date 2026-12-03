@@ -67,6 +67,7 @@ export const contentRules: Record<ContentName, Check> = {
     personas: arrayOf('id', 'name', 'role', 'goal', 'scenario'),
     stories: arrayOf('id', 'persona', 'story'),
     features: arrayOf('id', 'name', 'group'),
+    nfrs: arrayOf('id', 'characteristic', 'requirement', 'target', 'verifiedBy'),
   }),
   codeindex: objectWith({ commit: text, files: arrayOf('path', 'summary', 'url') }),
   showcase: objectWith({

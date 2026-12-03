@@ -1,12 +1,13 @@
 /**
- * @file Requirements: personas, scenarios, user stories and the traced feature list (CR-15, CR-17).
- * Content: public/data/requirements.json. The feature table can be filtered by phase and status.
+ * @file Requirements: personas, scenarios, user stories, the traced feature list (CR-15, CR-17)
+ * and the non-functional requirements with how each one is verified (CR-59, ISO/IEC 25010:2023).
+ * Content: public/data/requirements.json. The feature table can be filtered by phase.
  */
 import { useState } from 'react';
 import { Card } from '../../components/Card';
 import { LoadState } from '../../components/LoadState';
 import { useContent } from '../../hooks/useContent';
-import type { Feature } from '../../types/content';
+import type { Feature, Nfr } from '../../types/content';
 
 const PHASES = [
   { value: 0, label: 'All' },
@@ -21,7 +22,7 @@ export function Requirements() {
   const { data, status, error, retry } = useContent('requirements');
   const [phase, setPhase] = useState<number>(0);
   if (!data) return <LoadState status={status} error={error} retry={retry} />;
-  const { personas, stories, features } = data;
+  const { personas, stories, features, nfrs } = data;
   const shown = features.filter((f) => phase === 0 || f.phase === phase);
   const storiesFor = (id: string) => stories.filter((s) => s.features.includes(id)).map((s) => s.id);
 
@@ -90,6 +91,7 @@ export function Requirements() {
               <th>Phase</th>
               <th>Status</th>
               <th>Stories</th>
+              <th>Verified by</th>
             </tr>
           </thead>
           <tbody>
@@ -105,11 +107,52 @@ export function Requirements() {
                   <span className={`status ${f.status}`}>{statusLabel[f.status]}</span>
                 </td>
                 <td>{storiesFor(f.id).join(', ') || '–'}</td>
+                <td className="small">{f.verifiedBy?.join('; ') || '–'}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <NfrTable nfrs={nfrs} />
     </div>
+  );
+}
+
+/** Non-functional requirements, one row each, with the check that verifies them (CR-59). */
+function NfrTable({ nfrs }: { nfrs: Nfr[] }) {
+  return (
+    <>
+      <h2>Non-functional requirements</h2>
+      <p className="note">
+        Each quality goal uses an ISO/IEC 25010:2023 characteristic, has a measurable target and names the check that proves it.
+      </p>
+      <div className="table-wrap">
+        <table className="skill-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Characteristic</th>
+              <th>Requirement</th>
+              <th>Target</th>
+              <th>Verified by</th>
+            </tr>
+          </thead>
+          <tbody>
+            {nfrs.map((n) => (
+              <tr key={n.id}>
+                <td>
+                  <b>{n.id}</b>
+                </td>
+                <td>{n.characteristic}</td>
+                <td>{n.requirement}</td>
+                <td>{n.target}</td>
+                <td className="small">{n.verifiedBy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }

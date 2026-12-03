@@ -738,6 +738,11 @@ code {
 .skill-table tr:last-child td {
   border-bottom: 0;
 }
+.skill-table td.small {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 180px;
+}
 .filters {
   display: flex;
   flex-wrap: wrap;

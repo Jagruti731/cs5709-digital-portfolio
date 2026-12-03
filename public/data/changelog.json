@@ -460,6 +460,14 @@
     "change": "Security and accessibility hardening: rate limiting (Firestore rules and API), admin moderation of posts, comments and lounge, expiring API sessions, a Content Security Policy, and a screen-reader structure review that made the menu a navigation landmark and fixed the Tab order",
     "type": "preventive",
     "closes": "Phase 1 plan items: rate limiting, admin moderation, expiring sessions (F21); CSP; screen-reader review",
+    "commit": "49dad27",
+    "phase": 2
+  },
+  {
+    "id": "CR-59",
+    "change": "Documentation evolution from a literature review: every feature names the checks that verify it, 13 non-functional requirements on the ISO/IEC 25010:2023 characteristics with measurable targets, quality gates that fail the pipeline, six architecture decision records and a test plan in the ISO/IEC/IEEE 29119-3 structure",
+    "type": "preventive",
+    "closes": "Technical report findings: forward traceability, NFRs, design rationale, formal test documentation",
     "commit": "this commit",
     "phase": 2
   }

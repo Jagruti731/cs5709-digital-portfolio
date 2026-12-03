@@ -153,6 +153,19 @@ export interface Feature {
   group: string;
   phase: 1 | 2 | 3;
   status: 'done' | 'partial' | 'planned' | 'removed';
+  /** How the feature is checked: test level and test (traceability, CR-59). */
+  verifiedBy?: string[];
+}
+
+/** Non-functional requirement with its ISO/IEC 25010:2023 quality characteristic (CR-59). */
+export interface Nfr {
+  id: string;
+  characteristic: string;
+  requirement: string;
+  /** Measurable target. */
+  target: string;
+  verifiedBy: string;
+  status: 'met' | 'partial' | 'open';
 }
 
 /** requirements.json: personas, scenarios, user stories and the traced feature list. */
@@ -160,6 +173,7 @@ export interface RequirementsData {
   personas: Persona[];
   stories: UserStory[];
   features: Feature[];
+  nfrs: Nfr[];
 }
 
 /** One source file in codeindex.json, built by tools/build-code-index.mjs (CR-21). */

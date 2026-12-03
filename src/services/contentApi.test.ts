@@ -42,6 +42,33 @@ describe('every content file in public/data', () => {
       for (const f of s.features) expect(featureIds.has(f)).toBe(true);
     }
   });
+
+  it('every done or partial feature names how it is verified', () => {
+    const { features } = readFile('requirements');
+    for (const f of features.filter((x: { status: string }) => x.status === 'done' || x.status === 'partial'))
+      expect(f.verifiedBy?.length, f.id).toBeGreaterThan(0);
+  });
+
+  it('every non-functional requirement uses an ISO/IEC 25010:2023 characteristic and a check', () => {
+    const iso = [
+      'Functional suitability',
+      'Performance efficiency',
+      'Compatibility',
+      'Interaction capability',
+      'Reliability',
+      'Security',
+      'Maintainability',
+      'Flexibility',
+      'Safety',
+    ];
+    const { nfrs } = readFile('requirements');
+    expect(nfrs.length).toBeGreaterThan(0);
+    for (const n of nfrs) {
+      expect(iso, n.id).toContain(n.characteristic);
+      expect(n.verifiedBy.length, n.id).toBeGreaterThan(0);
+    }
+    expect(new Set(nfrs.map((n: { characteristic: string }) => n.characteristic)).size).toBe(iso.length);
+  });
 });
 
 const fakeFetch = (body: string, status = 200) => (async () => new Response(body, { status })) as unknown as typeof fetch;
